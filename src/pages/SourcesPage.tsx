@@ -5,6 +5,7 @@ import helloWorldSourceUrl from "../examples/beginner/firstprog.dfy";
 import helloSourceUrl from "../examples/beginner/Hello.dfy";
 import introSourceUrl from "../examples/beginner/Intro.dfy";
 import travelingSalesmanSourceUrl from "../examples/intermediate/RudimentaryTravelingSalesman.dfy"
+import rankedChoiceSourceUrl from "../examples/ranked-choice/RankedChoice.dfy";
 import Source from "./Source";
 
 const sourceProjects = [
@@ -24,6 +25,11 @@ const sourceProjects = [
         files: [
             { label: "TravelingSalesman.dfy", sourceUrl: travelingSalesmanSourceUrl }
         ],
+    },
+    {
+        id: "ranked-choice",
+        label: "Ranked-choice Voting",
+        files: [{ label: "RankedChoice.dfy", sourceUrl: rankedChoiceSourceUrl }],
     },
     {
         id: "maze-solver",

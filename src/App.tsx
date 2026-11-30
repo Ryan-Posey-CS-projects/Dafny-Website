@@ -23,6 +23,9 @@ const Maze = lazy(() =>
 const TravelingSalesman = lazy(() =>
     import(/* webpackChunkName: "tsp" */ './pages/TravelingSalesman'),
 )
+const RankedChoice = lazy(() =>
+    import(/* webpackChunkName: "ranked-choice" */ './pages/RankedChoice'),
+)
 const Source = lazy(() =>
     import(/* webpackChunkName: "source" */ './pages/SourcesPage'),
 )
@@ -38,6 +41,7 @@ const pageTitles: Record<string, string> = {
     '/install': 'Install',
     '/maze': 'Maze Solver',
     '/tsp': 'Traveling Salesman',
+    '/ranked-choice': 'Ranked-choice Voting',
     '/code': 'Source Code',
 }
 
@@ -57,6 +61,7 @@ export default function App() {
     const examplesActive =
         location.pathname === '/maze' ||
         location.pathname === '/tsp' ||
+        location.pathname === '/ranked-choice' ||
         location.pathname === '/code'
 
     useEffect(() => {
@@ -180,6 +185,11 @@ export default function App() {
                                     </NavLink>
                                 </li>
                                 <li>
+                                    <NavLink className="dropdown-item" to="/ranked-choice" onClick={closeNav}>
+                                        Ranked-choice Voting
+                                    </NavLink>
+                                </li>
+                                <li>
                                     <NavLink
                                         className="dropdown-item"
                                         to="/code"
@@ -202,6 +212,7 @@ export default function App() {
                         <Route path="/employability" element={<Employability />} />
                         <Route path="/install" element={<Install />} />
                         <Route path="/maze" element={<Maze />} />
+                        <Route path="/ranked-choice" element={<RankedChoice />} />
                         <Route path="/tsp" element={<TravelingSalesman />} />
                         <Route
                             path="/code"
