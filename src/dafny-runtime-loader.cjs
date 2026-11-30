@@ -1,7 +1,12 @@
 const bigNumberRequire = "const BigNumber = require('bignumber.js');";
+// Both the traveling-salesman and the ranked-choice programs compile to the
+// same `_module.__default.Main` command-line entry point. A global regex is
+// safe to share: `String.match`/`String.replace` reset `lastIndex` for it.
+const defaultMainEntryPoint = /^_dafny\.HandleHaltExceptions\(\(\) => _module\.__default\.Main\(_dafny\.UnicodeFromMainArguments\(require\('process'\)\.argv\)\)\);\r?$/gm;
 const mainEntryPoints = {
     maze: /^_dafny\.HandleHaltExceptions\(\(\) => MazeSolver\.__default\.Main\(_dafny\.UnicodeFromMainArguments\(require\('process'\)\.argv\)\)\);\r?$/gm,
-    travelingSalesman: /^_dafny\.HandleHaltExceptions\(\(\) => _module\.__default\.Main\(_dafny\.UnicodeFromMainArguments\(require\('process'\)\.argv\)\)\);\r?$/gm,
+    travelingSalesman: defaultMainEntryPoint,
+    rankedChoice: defaultMainEntryPoint,
 };
 
 const mazeAdapter = `
@@ -59,11 +64,39 @@ export function checkTour(tour) {
 }
 `;
 
+const rankedChoiceAdapter = `
+// Runs the compiled Main method and returns everything it prints, without
+// modifying RankedChoice.js itself. Main writes to process.stdout, so the
+// writes are redirected for the duration of the call and then restored.
+export function runElection() {
+    let transcript = '';
+    const originalWrite = process.stdout.write;
+    process.stdout.write = (text) => {
+        transcript += text;
+        return true;
+    };
+    try {
+        _module.__default.Main(undefined);
+    } finally {
+        process.stdout.write = originalWrite;
+    }
+    return transcript;
+}
+`;
+
+const adapters = {
+    maze: mazeAdapter,
+    travelingSalesman: travelingSalesmanAdapter,
+    rankedChoice: rankedChoiceAdapter,
+};
+
 module.exports = function dafnyRuntimeLoader(source) {
-    const isTravelingSalesman = /RudimentaryTravelingSalesman\.js$/i.test(
-        this.resourcePath,
-    );
-    const runtimeName = isTravelingSalesman ? 'travelingSalesman' : 'maze';
+    const { resourcePath } = this;
+    const runtimeName = /RankedChoice\.js$/i.test(resourcePath)
+        ? 'rankedChoice'
+        : /RudimentaryTravelingSalesman\.js$/i.test(resourcePath)
+            ? 'travelingSalesman'
+            : 'maze';
     const mainEntryPoint = mainEntryPoints[runtimeName];
     const entryPoints = source.match(mainEntryPoint) ?? [];
     if (entryPoints.length !== 1) {
@@ -77,5 +110,5 @@ module.exports = function dafnyRuntimeLoader(source) {
         .replace(bigNumberRequire, "import BigNumber from 'bignumber.js';")
         .replace(mainEntryPoint, '');
 
-    return `${moduleSource}\n${isTravelingSalesman ? travelingSalesmanAdapter : mazeAdapter}`;
+    return `${moduleSource}\n${adapters[runtimeName]}`;
 };

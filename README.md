@@ -77,6 +77,7 @@ src/
     Install.tsx                             # Installation guide
     Employability.tsx                       # Careers and skills
     Maze.tsx                                # Interactive maze UI using the compiled solver
+    RankedChoice.tsx                        # Interactive ranked-choice UI using the compiled election
     TravelingSalesman.tsx                   # Interactive traveling salesman visualization
     SourcesPage.tsx                         # Loads Dafny source files
     Source.tsx                              # Project/file selection and display
@@ -96,6 +97,8 @@ src/
         Maze-js.dtr                         # Dafny test/result artifact
     ranked-choice/              
         RankedChoice.dfy                    # Ranked Choice Dafny Source
+        RankedChoice.js                     # Compiled election loaded by the ranked-choice page
+        RankedChoice-js.dtr                 # Dafny test/result artifact
     traveling-salesman/
         RudimentaryTravelingSalesman.dfy    # Traveling Salesman Dafny source
         RudimentaryTravelingSalesman.js     # Compiled checker loaded by the page
@@ -105,11 +108,10 @@ tsconfig.json                               # TypeScript configuration
 webpack.config.js                           # Build, asset, and PurgeCSS configuration
 ```
 
-Webpack bundles the generated maze and traveling-salesman modules through
-`dafny-runtime-loader.cjs`, which removes their command-line entry points and
-exposes browser-callable adapters. The generated `.js` files remain unchanged,
-and both examples run without runtime source evaluation under the site's
-Content Security Policy.
+Webpack bundles the generated maze, traveling-salesman, and ranked-choice
+modules through `dafny-runtime-loader.cjs`, which removes their command-line
+entry points and exposes browser-callable adapters (`solveMaze`, `checkTour`,
+and `runElection`).
 
 ## Adding Dafny code
 

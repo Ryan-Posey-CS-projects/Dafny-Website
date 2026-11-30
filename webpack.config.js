@@ -29,7 +29,7 @@ module.exports = (env, argv) => {
             rules: [
                 { test: /\.tsx?$/, exclude: /node_modules/, use: 'ts-loader' },
                 {
-                    test: /(?:Maze|RudimentaryTravelingSalesman)\.js$/i,
+                    test: /(?:Maze|RudimentaryTravelingSalesman|RankedChoice)\.js$/i,
                     type: 'javascript/auto',
                     use: path.resolve(__dirname, 'src/dafny-runtime-loader.cjs'),
                 },
