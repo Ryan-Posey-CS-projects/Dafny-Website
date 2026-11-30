@@ -4,7 +4,7 @@ import sumOfTwoEvensSourceUrl from "../examples/beginner/sumOfTwoEvens.dfy";
 import helloWorldSourceUrl from "../examples/beginner/firstprog.dfy";
 import helloSourceUrl from "../examples/beginner/Hello.dfy";
 import introSourceUrl from "../examples/beginner/Intro.dfy";
-import travelingSalesmanSourceUrl from "../examples/intermediate/RudimentaryTravelingSalesman.dfy"
+import travelingSalesmanSourceUrl from "../examples/traveling-salesman/RudimentaryTravelingSalesman.dfy"
 import rankedChoiceSourceUrl from "../examples/ranked-choice/RankedChoice.dfy";
 import Source from "./Source";
 
@@ -20,8 +20,8 @@ const sourceProjects = [
         ],
     },
     {
-        id: "intermediate-code",
-        label: "Intermediate Code",
+        id: "traveling-salesman",
+        label: "Traveling Salesman",
         files: [
             { label: "TravelingSalesman.dfy", sourceUrl: travelingSalesmanSourceUrl }
         ],

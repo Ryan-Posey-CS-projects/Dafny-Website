@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
     checkTour as runCompiledTourChecker,
     type TourChecker,
-} from "../examples/intermediate/RudimentaryTravelingSalesman.js";
+} from "../examples/traveling-salesman/RudimentaryTravelingSalesman.js";
 
 type Selection = {
     id: string;
@@ -327,9 +327,6 @@ function TravelingSalesmanView({ checkTour }: { checkTour: TourChecker }) {
         <div className="card">
             <div className="card-body text-start">
                 <header className="mb-4 text-center">
-                    <p className="text-primary fw-semibold text-uppercase mb-2">
-                        Intermediate example
-                    </p>
                     <h1 className="display-6 fw-bold">The Traveling Salesman</h1>
                     <p className="lead mx-auto mb-0 hero-text">
                         Choose a tour to see whether it visits each city once and compare its total travel cost.

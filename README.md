@@ -60,47 +60,49 @@ subdirectory.
 ```text
 .github/
   workflows/
-    deploy.yml              # Manual GitHub Pages deployment
-src/
-  App.tsx                   # Navigation and lazy-loaded routes
-  main.tsx                  # React entry point and HashRouter
-  browser-process.ts        # Browser-compatible process shim
-  dafny-runtime-loader.cjs  # Bundles compiled Dafny examples at build time
-  index.css                 # Site styles
-  index.html                # Webpack HTML template (favicon included here)
-  assets.d.ts               # Asset module declarations
-  imgs/                     # Favicon (SVG + PNG)
-  pages/
-    Home.tsx                # Landing page with code sample
-    About.tsx               # About Dafny
-    Documents.tsx           # Docs, tutorials, and papers
-    Install.tsx             # Installation guide
-    Employability.tsx       # Careers and skills
-    Maze.tsx                # Interactive maze UI using the compiled solver
-    TravelingSalesman.tsx   # Interactive traveling salesman visualization
-    SourcesPage.tsx         # Loads Dafny source files
-    Source.tsx              # Project/file selection and display
-    SourceCodePage.tsx      # Syntax-highlighted source viewer
-    DafnyCodeViewer.tsx     # Shared code viewer (Dafny grammar lives here)
-    NotFound.tsx            # Fallback for unknown routes
-  examples/
-    beginner/
-        Hello.dfy           # Install page verification sample
-        firstprog.dfy       # HelloWorld source browser example
-        Intro.dfy           # Home page code sample
-        sumOfTwoEvens.dfy   # Sum of two evens source browser example
-    maze-solver/
-        Maze.dfy            # Maze solver Dafny source
-        Queue.dfy           # Queue Dafny source
-        Maze.js             # Compiled solver loaded by the maze page
-        Maze-js.dtr         # Dafny test/result artifact
-    intermediate/
-        RudimentaryTravelingSalesman.dfy # Traveling Salesman Dafny source
-        RudimentaryTravelingSalesman.js  # Compiled checker loaded by the page
+    deploy.yml                              # Manual GitHub Pages deployment
+src/                
+  App.tsx                                   # Navigation and lazy-loaded routes
+  main.tsx                                  # React entry point and HashRouter
+  browser-process.ts                        # Browser-compatible process shim
+  dafny-runtime-loader.cjs                  # Bundles compiled Dafny examples at build time
+  index.css                                 # Site styles
+  index.html                                # Webpack HTML template (favicon included here)
+  assets.d.ts                               # Asset module declarations
+  imgs/                                     # Favicon (SVG + PNG)
+  pages/                
+    Home.tsx                                # Landing page with code sample
+    About.tsx                               # About Dafny
+    Documents.tsx                           # Docs, tutorials, and papers
+    Install.tsx                             # Installation guide
+    Employability.tsx                       # Careers and skills
+    Maze.tsx                                # Interactive maze UI using the compiled solver
+    TravelingSalesman.tsx                   # Interactive traveling salesman visualization
+    SourcesPage.tsx                         # Loads Dafny source files
+    Source.tsx                              # Project/file selection and display
+    SourceCodePage.tsx                      # Syntax-highlighted source viewer
+    DafnyCodeViewer.tsx                     # Shared code viewer (Dafny grammar lives here)
+    NotFound.tsx                            # Fallback for unknown routes
+  examples/             
+    beginner/               
+        Hello.dfy                           # Install page verification sample
+        firstprog.dfy                       # HelloWorld source browser example
+        Intro.dfy                           # Home page code sample
+        sumOfTwoEvens.dfy                   # Sum of two evens source browser example
+    maze-solver/                
+        Maze.dfy                            # Maze solver Dafny source
+        Queue.dfy                           # Queue Dafny source
+        Maze.js                             # Compiled solver loaded by the maze page
+        Maze-js.dtr                         # Dafny test/result artifact
+    ranked-choice/              
+        RankedChoice.dfy                    # Ranked Choice Dafny Source
+    traveling-salesman/
+        RudimentaryTravelingSalesman.dfy    # Traveling Salesman Dafny source
+        RudimentaryTravelingSalesman.js     # Compiled checker loaded by the page
         RudimentaryTravelingSalesman-js.dtr # Dafny test/result artifact
-package.json                # Dependencies and commands
-tsconfig.json               # TypeScript configuration
-webpack.config.js           # Build, asset, and PurgeCSS configuration
+package.json                                # Dependencies and commands
+tsconfig.json                               # TypeScript configuration
+webpack.config.js                           # Build, asset, and PurgeCSS configuration
 ```
 
 Webpack bundles the generated maze and traveling-salesman modules through
